@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    <div id="notes">
+        Loading ....
+    </div>
+
+    <br>
+    <br>
+
+    <div>
+        <input type="text" id="userNote">
+        <button onclick="addNote()">Create a note</button>
+    </div>
+
+
+    <script>
+
+        async function addNote(){
+            await axios.post("http://localhost:3000/notes", {
+                note: document.getElementById("userNote").value
+            },{
+                headers:{
+                    token: localStorage.getItem("token")
+                }
+            })
+
+            document.getElementById("userNote").value = "";
+
+            getNotes();
+        }
+
+        async function getNotes(){
+            const response = await axios.get("http://localhost:3000/notes", {
+                headers:{
+                    token: localStorage.getItem("token")
+                }
+            });
+            const notes = response.data.notes;
+
+            document.getElementById("notes").innerHTML = "";
+
+            for(let i=0; i<notes.length; i++){
+                const newNode = document.createElement("div");
+                newNode.innerHTML = notes[i].note;
+                newNode.setAttribute("style", "border: 2px solid red; padding: 20px")
+                document.getElementById("notes").appendChild(newNode);
+            }
+
+            console.log("got new note");
+        }
+
+        getNotes();
+
+    </script>
+
+</body>
+</html>
