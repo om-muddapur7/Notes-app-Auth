@@ -2,6 +2,7 @@ const express = require("express")
 const cors = require("cors");
 const jwt = require("jsonwebtoken")
 const {authMiddleware} = require("./middleware")
+const path = require("path")
 
 const app = express();
 
@@ -83,17 +84,19 @@ app.get("/notes", authMiddleware, function(req,res){
     });
 })
 
+
+const frontendPath = path.join(__dirname, "frontend");
 // frontend page to add notes
 app.get("/", function(req,res){
-    res.sendFile("E:/Harkirat_cohort/HTML/NotesApp_Auth/frontend/index.html")
+    res.sendFile(path.join(frontendPath, "index.html"))
 })
 
 app.get("/signup", function(req,res){
-    res.sendFile("E:/Harkirat_cohort/HTML/NotesApp_Auth/frontend/signup.html")
+    res.sendFile(path.join(frontendPath, "signup.html"))
 })
 
 app.get("/signin", function(req,res){
-    res.sendFile("E:/Harkirat_cohort/HTML/NotesApp_Auth/frontend/signin.html")
+    res.sendFile(path.join(frontendPath, "signin.html"))
 })
 
 app.listen(3000);
